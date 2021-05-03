@@ -1,0 +1,20 @@
+''Rough sketch of documentation describing the protocols, scripts, processes, and procedures''
+
+== Interact IDs ==
+# Initial generation scheme
+# TrekSoft generation scheme
+# Harmonizer integration of IDs across partners
+
+== SenseDoc Telemetry ==
+
+== SenseDoc Participant Metadata ==
+
+== Ethica Telemetry ==
+
+== Ethica Participant Metadata ==
+
+== Ethica Survey Data ==
+
+== TrekSoft Participant Metadata ==
+
+== TrekSoft Survey Data ==
