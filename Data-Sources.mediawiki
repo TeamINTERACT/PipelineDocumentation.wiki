@@ -5,7 +5,7 @@ A large project like INTERACT gathers data from a variety of disparate sources. 
 == Interact IDs ==
 To unify the data from all partners and provide a degree of anonymity, each participant is assigned a unique 10-digit identifier. All incoming data from external data partners is annotated with this INTERACT_ID (sometimes shortened to IID). 
 
-''Example: A user whose first participation was in Saskatoon for Wave 2 might have an INTERACT_ID of 0302123456. (But be aware that leading zeros are often dropped, so this would be identical to an IID of 302123456.)''
+: ''Example: A user whose first participation was in Saskatoon for Wave 2 might have an INTERACT_ID of 0302123456. (But be aware that leading zeros are often dropped, so this would be identical to an IID of 302123456.)''
 
 For more on how the IIDs are generated, see [[IID Protocol]]
 
