@@ -1,0 +1,15 @@
+''This page is still just rough notes and fragments''
+
+== Goals ==
+Describe overall project
+
+== Context ==
+Public health researchers need to use big data to measure human behaviour
+
+Managing large datasets, coming from different sources is a challenge, and requires significant technical and human resources.
+
+Summarize steps of the pipeline: collect, migrate, ingest
+
+INTERACT uses 3 data sources and shares their data collection pipeline here.
+
+Note: synthesis and publication not part of collection pipeline
