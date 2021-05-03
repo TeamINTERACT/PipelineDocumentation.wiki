@@ -1,3 +1,4 @@
+== INTERACT's Data Collection Pipeline ==
 The objective of this wiki is to provide a fulsome explanation of the various components, processes, algorithms, and procedures used in the assembly and creation of the INTERACT datasets. Its purpose falls into two broad areas: as a guide to team members during future studies; and as a more complete reference that can be shared with users of the published datasets who wish to understand more about the methods employed and the rationale behind any decisions taken that shaped the data.
 
 This wiki is organized into four major sections: 
