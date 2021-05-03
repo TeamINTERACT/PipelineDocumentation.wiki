@@ -1,0 +1,7 @@
+The objective of this wiki is to provide a fulsome explanation of the various components, processes, algorithms, and procedures used in the assembly and creation of the INTERACT datasets. Its purpose falls into two broad areas: as a guide to team members during future studies; and as a more complete reference that can be shared with users of the published datasets who wish to understand more about the methods employed and the rationale behind any decisions taken that shaped the data.
+
+This wiki is organized into four major sections: 
+# [[Introduction]], which documents the overall goals and ambitions of the INTERACT project and the context in which it is being conducted;
+# [[Data Sources]], which describe the types of raw data that were collected from the various data capture partners and systems; 
+# [[Data Sinks]], which are the various servers and environments in which the data resided or through which it passed; and 
+# [[Protocols]], which are the scripts, processes, and procedures used to move the data between the various sources and sinks.
