@@ -62,3 +62,7 @@ Participants were given the choice of two different technologies to use for the 
 # Describe server technology, tables created
 # Describe participant protocol, frequency, duration
 # Describe volume of data collected
+
+
+----
+($sketched)
