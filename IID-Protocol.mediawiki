@@ -13,7 +13,6 @@ Participating study cities are numbered sequentially, with:
 Waves are numbered sequentially for each city, starting at 01. (Although a preliminary proof-of-concept study was conducted in Saskatoon and has been designated Wave 00.)
 
 
-
 ==Assignment Methods==
 However, the method for generating and assigning those IDs has evolved during the first few waves of the study.
 
@@ -27,3 +26,7 @@ After switching to the 10-digit scheme, an early implementation required coordin
 
 === Unified TrekSoft Method ===
 Beginning with Wave 2, Treksoft switched from their own proprietary user id scheme to using our IID scheme. At that time, they took over the task of generating and assigning new IIDs as new participants register.
+
+
+----
+($sketched)
