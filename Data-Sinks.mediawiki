@@ -1,0 +1,19 @@
+''This is a rough sketch of the content for this section, which will be filled in with more concrete details.''
+
+Destinations and stepping stones
+
+== Cassandra ==
+Ethica collects data from phones into rapid-storage Cassandra database distributed over the cloud
+
+== CSV ==
+INTERACT's primary long-term storage and migration format is in CSV file format. Files are fingerprinted with MD5 checksums (at source, when possible) and then packed into zip or tar files for efficient storage and transfer.
+
+== PostgreSQL ==
+INTERACT's primary working format is as table data in a PostgreSQL instance running on Compute Canada.
+
+== ComputeCanada ==
+''Describe CC, their mandate, and a bit about their infrastructure.''
+
+== Institutional file servers ==
+# yakitori
+# harmonizer
