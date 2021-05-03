@@ -9,63 +9,14 @@ To unify the data from all partners and provide a degree of anonymity, each part
 
 For more on how the IIDs are generated, see [[IID Protocol]]
 
+== Collected Data ==
+The type of data collected from users fall into three broad categories:
 
-== Participant Metadata ==
-Information about each participant was gathered from a number of different sources.
-# INTERACT registration and notes gathered by coordinators
-# Treksoft registration
-# Ethica registration
+'''Participant Metadata''' is collected at participant registration time, either by one of our data partners or by a project coordinator. This information comprises basic contact and identification information like name, email address, physical address, etc. For more on this, see [[Participant Metadata]].
 
-== Telemetry Data ==
-Participants were given the choice of two different technologies to use for the collection of their physical activity data.
+'''Telemetry Data''' is collected by physical activity monitoring devices and consists of GPS location and accelerometry data, along with several other tangential data streams, depending on which data collection device is being used. For more on these, see [[Telemetry Data]].
 
-=== SenseDoc ===
-''Describe the SenseDoc device and expected usage behaviors.''
-
-''Describe the duty cycle, duration, and fields captured.''
-
-# Large volumes of continuous data
-# Describe tables captured
-# Harvested manually by non-technical coordinators
-
-# Describe device, OS versions, capture mechanisms, tables created
-# Describe participant protocol, frequency, duration
-# Describe volume of data collected
-
-=== Ethica ===
-''Describe the Ethica app and expected usage behaviors''
-
-''Describe the duty cycle, duration, and fields captured.''
-
-# Large volumes of semi-continuous data
-# Describe duty cycles
-# Harvested automatically
-# Variety of OSs, manufacturers, and software versions
-# Describe device, OS versions, capture mechanisms, tables created
-# Describe participant protocol, frequency, duration
-# Describe volume of data collected
-
-== Surveys ==
-=== TrekSoft ===
-''Describe the surveys conducted, the data gathered, and the frequency of collection''
-
-# low-volume survey data
-# Includes geographic information
-# Will need input from Benoit on this section
-# Describe server technology, tables created
-# Describe participant protocol, frequency, duration
-# Describe volume of data collected
-
-=== Ethica ===
-''Describe the surveys conducted, the data gathered, and the frequency of collection''
-
-# low-volume survey data
-# Inconsistent data structures between cities
-# Changing data structures as Ethica evolved
-# Describe server technology, tables created
-# Describe participant protocol, frequency, duration
-# Describe volume of data collected
-
+'''Survey Data''' is annotative data provided manually by participants in response to surveys and questionnaires presented at various times throughout the data collection period. For details on these, see [[Survey Data]].
 
 ----
 ($sketched)
