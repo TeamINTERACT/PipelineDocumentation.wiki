@@ -1,0 +1,29 @@
+==Syntax==
+An INTERACT_ID is a 10-digit integer, broken down as follows:
+* 2-digits to signify the city in which the user first participated
+* 2-digits to signify the wave number in which the user first participated
+* 6-digits to signify an incremental counter for the number of participants in that city and wave
+
+Participating study cities are numbered sequentially, with:
+* 01 = Victoria, BC
+* 02 = Vancouver, BC
+* 03 = Saskatoon, SK
+* 04 = Montreal, QB
+
+Waves are numbered sequentially for each city, starting at 01. (Although a preliminary proof-of-concept study was conducted in Saskatoon and has been designated Wave 00.)
+
+
+
+==Assignment Methods==
+However, the method for generating and assigning those IDs has evolved during the first few waves of the study.
+
+=== Preliminary ===
+A very early manual process assigning pseudo-random strings to each user? ($zoe)
+
+=== Pre-generated 10-digit Method===
+After switching to the 10-digit scheme, an early implementation required coordinators to select from a list of pre-generated ids that were managed by Kole. ($kole)
+
+* What cities/waves were handled this way?
+
+=== Unified TrekSoft Method ===
+Beginning with Wave 2, Treksoft switched from their own proprietary user id scheme to using our IID scheme. At that time, they took over the task of generating and assigning new IIDs as new participants register.
