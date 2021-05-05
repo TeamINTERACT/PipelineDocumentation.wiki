@@ -11,7 +11,7 @@
 # Telemetry data is extracted by coordinator from each device and stored on local computer or institutional data server
 # From time to time during the collection period, a batch of these local data files are uploaded to ComputeCanada over SSH
 # Each batch includes the telemetry data itself, plus an MD5 checksum for each file, computed on the local machine prior to upload
-# After uploading, those MD5 checksums are verified, and if any problems are found, the necessary files are re-uploaded
+# After receiving data files on CC, those MD5 checksums are verified by the data manager, and if any problems are found, the necessary files are re-uploaded
 # Those original checksums are then added to our ProvLog system, which then re-verifies the telemetry files every night to ensure that files were not deleted or altered on disk during the course of working with them
 # If any changes are detected to logged files on disk, a message is sent to the data manager, who investigates and either restores the data files from backup, or updates the ProvLog record to explain the change, thus ensuring a complete manifest of data changes
 
