@@ -19,7 +19,7 @@
 * '''ProvLog''': on ComputeCanada, provenance monitoring is done using our own ProvLog tool, in conjunction with the native [[crontab|https://man7.org/linux/man-pages/man5/crontab.5.html]] system
 
 === Ingest Prep ===
-# Once the files have been fully verified, they are normalized for ingest:
+# Once the files have been fully verified, they need to be normalized for ingest:
 ## all files are copied to /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
 ## This permanent_archive is then organized into a canonical file hierarchy, with data from each contributor stored in its own folder, named as {IID}_{DEVICEID}
 ## Within each user-device folder, verify that the crucial file for ingest present: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
