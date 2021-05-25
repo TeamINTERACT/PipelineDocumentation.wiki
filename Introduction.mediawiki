@@ -1,18 +1,21 @@
 ''This page is still just rough notes and fragments''
 
 == Goals ==
-Describe overall project
+''Describe overall project.  Keep it tight and high level, with links to other sources to provide more detail. Here we should focus on issues that inform the decisions taken within about the data processing itself.'' ($zoe?)
 
-== Context ==
-Public health researchers need to use big data to measure human behaviour
+== Contextual Issues That Inform Project Design ==
+Multiple institutions sharing infrastructure to pursue different, structurally similar studies
 
-Managing large datasets, coming from different sources is a challenge, and requires significant technical and human resources.
+Managing large datasets, from different sources, is a challenge, and requires significant technical and human resources.
 
-Summarize steps of the pipeline: collect, migrate, ingest
+== Coordination ==
+''Describe how the project is organized, with basic roles and responsibilities.'' ($zoe?)
 
-INTERACT uses 3 data sources and shares their data collection pipeline here.
+== Data Pipeline Broken Into Distinct Phases ==
+''Summarize steps of the pipeline: recruit, collect, migrate, ingest, digest''
 
-Note: synthesis and publication not part of collection pipeline
+== Data Pipeline Infrastructure ==
+''Describe the resources used to assemble the system: 3rd party partners, institutional services, key technogogies.''
 
 
 ----
