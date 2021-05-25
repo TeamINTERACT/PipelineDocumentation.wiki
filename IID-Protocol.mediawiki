@@ -17,6 +17,7 @@ The original intent was for each participant to have exactly one IID, which woul
 
 It is also possible, although rare, that a single user might register multiple times for a single study and end up being assigned multiple IIDs. In each case where we have discovered this, only one of the IIDs actually contributed any data, so that was the one included in the dataset.
 
+Generally speaking, researchers should assume that within a given study, each IID corresponds to a single, unique participant. For those wishing to compare individual users across multiple studies, further steps may be required to detect IID "aliases".
 
 ==Assignment Methods==
 The method for generating and assigning IIDs has evolved during the first few waves of the study.
