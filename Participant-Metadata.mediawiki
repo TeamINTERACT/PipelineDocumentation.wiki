@@ -1,3 +1,5 @@
+''Describe the different places where user metadata is collected (distinct from surveys), who inputs the data, into what kind of system, and how that data is updated/maintained.'' ($zoe)
+
 Information about each participant was gathered from a number of different sources.
 # INTERACT registration and notes gathered by coordinators
 # Treksoft registration
