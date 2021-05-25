@@ -12,6 +12,11 @@ Participating study cities are numbered sequentially, with:
 
 Waves are numbered sequentially for each city, starting at 01. (Although a preliminary proof-of-concept study was conducted in Saskatoon and has been designated Wave 00.)
 
+==Uniqueness==
+The original intent was for each participant to have exactly one IID, which would follow them around through subsequence studies and even different cities, if they relocated. In practice, however, this has not held true. A number of factors make it possible for a single participant to be assigned multiple IID values. For example, if a user registers for two different studies using a different email address for each, it is likely that they will be issued distinct IIDs in each case.
+
+It is also possible, although rare, that a single user might register multiple times for a single study and end up being assigned multiple IIDs. In each case where we have discovered this, only one of the IIDs actually contributed any data, so that was the one included in the dataset.
+
 
 ==Assignment Methods==
 The method for generating and assigning IIDs has evolved during the first few waves of the study.
