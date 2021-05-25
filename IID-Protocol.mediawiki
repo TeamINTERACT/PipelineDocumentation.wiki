@@ -26,7 +26,7 @@ The method for generating and assigning IIDs has evolved during the first few wa
 A very early manual process assigning pseudo-random strings to each user? ($zoe)
 
 === Pre-generated 10-digit Method===
-After switching to the 10-digit scheme, an early implementation required coordinators to select from a list of pre-generated ids that were managed by Kole. ($kole)
+After switching to the 10-digit scheme, an early implementation required coordinators to select from a list of pre-generated ids that were managed by Kole. ($kole?, $zoe?)
 
 * What cities/waves were handled this way?
 
