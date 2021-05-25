@@ -1,6 +1,6 @@
 ''This is a rough sketch of the content for this section, which will be filled in with more concrete details.''
 
-Destinations and stepping stones
+Data Sinks are any locations, platforms or services in which project data is stored, either permanently, or as a stepping stone between sources and final destinations.
 
 == Cassandra ==
 Ethica collects data from phones into rapid-storage Cassandra database distributed over the cloud
