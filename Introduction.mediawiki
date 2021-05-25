@@ -12,10 +12,10 @@ Managing large datasets, from different sources, is a challenge, and requires si
 ''Describe how the project is organized, with basic roles and responsibilities.'' ($zoe?)
 
 == Data Pipeline Broken Into Distinct Phases ==
-''Summarize steps of the pipeline: recruit, collect, migrate, ingest, digest''
+''Summarize steps of the pipeline: recruit, collect, migrate, ingest, digest'' ($jeff)
 
 == Data Pipeline Infrastructure ==
-''Describe the resources used to assemble the system: 3rd party partners, institutional services, key technogogies.''
+''Describe the resources used to assemble the system: 3rd party partners, institutional services, key technogogies.'' ($jeff)
 
 
 ----
