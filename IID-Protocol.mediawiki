@@ -19,6 +19,9 @@ It is also possible, although rare, that a single user might register multiple t
 
 Generally speaking, researchers should assume that within a given study, each IID corresponds to a single, unique participant. For those wishing to compare individual users across multiple studies, further steps may be required to detect IID "aliases".
 
+==Representation==
+Given that each IID begins with a city_id, and that city_ids are defined to be 2-digit integers, most IID values assigned to date begin with a 0. For performance reasons, however, IIDs are represented in the PostgreSQL DB as integers (bigint). This means that will often be displayed in their 9-digit form, with the leading 0 omitted. Dataset users are advised to take care when comparing IID values - especially when they are taken from disparate sources. If comparisons are being made with IIDs in string format, be sure all IIDs are in their 10-digit form, with leading zeros restored. For this reason it is usually safer to conduct comparisons between all IIDs as integers.
+
 ==Assignment Methods==
 The method for generating and assigning IIDs has evolved during the first few waves of the study.
 
