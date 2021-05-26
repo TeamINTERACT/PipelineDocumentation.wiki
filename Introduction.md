@@ -24,7 +24,7 @@ Studies within the INTERACT system follow a data flow that divides the process i
 - [Polygon](Polygon) (formerly known as [Treksoft](Polygon)) provides our coordinators with a participant management portal and also manages a survey engine that we use to gather map-based survey data from participants (Maybe $zoe can provide a more accurate explanation) 
 - [ComputeCanada](ComputeCanada) is a national research network that provides advanced research computing and storage services for Canadian academic researchers
 
-## Data Systems
+## Software Systems
 *Describe the types of servers, software, programming languages, and data technologies used in the pipeline* ($jeff)
 - servers: all linux-based
 - applications: SenseDoc extraction tool, exactfile fingerprinting tool
