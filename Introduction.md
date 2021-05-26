@@ -23,3 +23,11 @@ Studies within the INTERACT system follow a data flow that divides the process i
 - [Ethica](Ethica) uses a smartphone app to collect [telemetry and survey data](Ethica) from registered participants and cache it on secure servers until it can be migrated to [ComputeCanada](ComputeCanada) upon completion of the study
 - [Polygon](Polygon) (formerly known as [Treksoft](Polygon)) provides our coordinators with a participant management portal and also manages a survey engine that we use to gather map-based survey data from participants (Maybe $zoe can provide a more accurate explanation) 
 - [ComputeCanada](ComputeCanada) is a national research network that provides advanced research computing and storage services for Canadian academic researchers
+
+## Data Systems
+*Describe the types of servers, software, programming languages, and data technologies used in the pipeline* ($jeff)
+- servers: all linux-based
+- applications: SenseDoc extraction tool, exactfile fingerprinting tool
+- data formats: CSV for Ethica data, protobuf (Ethica data transfers between phone and caching servers)
+- programming languages: primarily Python 3 with some bash scripts 
+- database: PostgreSQL, sqlite3, Cassandra, MySQL? (I think Benoit said that's the Treksoft db)
