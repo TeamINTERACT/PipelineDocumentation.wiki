@@ -31,3 +31,4 @@ Studies within the INTERACT system follow a data flow that divides the process i
 - data formats: CSV for Ethica data, protobuf (Ethica data transfers between phone and caching servers)
 - programming languages: primarily Python 3 with some bash scripts 
 - database: PostgreSQL, sqlite3, Cassandra, MySQL? (ask Benoit re Treksoft db)
+- continuity tracking: our internally created [ProvLog](ProvLog) system
