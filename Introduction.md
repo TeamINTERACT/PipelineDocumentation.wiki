@@ -8,16 +8,20 @@ Responsibilities within the project are divided among three basic role types:
 - Each city in the study has a **research coordinator** who spearheads local recruiting of participants, handles device assignments, metadata collection, telemetry data collection, and provides liaison between participants, data partners, and other project team members as required.
 - Within the project team, there are several **data wranglers** who work with coordinators and data partners to ensure smooth migration of the collected data to ComputeCanada and then oversee the verification, cleaning and integration of the migrated data into a form suitable for researchers.
 
-## Data Pipeline Broken Into Distinct Phases
+## Data Pipeline Phases
 Studies within the INTERACT system follow a data flow that divides the process into a number of sequential steps:
 1. **Recruitment:** in which participants are invited and enrolled into a study
 2. **Collection:** in which participants generate digital telemetry of their movements and answer surveys/questionnaires
-3. **Migration:** in which the collected data is moved from the collection points to ComputeCanada
+3. **Migration:** in which the collected data is moved from the collection points to [ComputeCanada](ComputeCanada)
 4. **Ingest:** during which the migrated data is verified, cleaned, and normalized into usable raw-data tables
 5. **Digest:** in which the raw data is summarized and annotated with basic metrics to prepare it for analysis by researchers
 
 ## Data Pipeline Infrastructure
 *Describe the resources used to assemble the system: 3rd party partners, institutional services, key technogogies.* ($jeff,$zoe)
+### Data Collection Partners
+- SenseAnalytics provides INTERACT with [SenseDoc](SenseDoc) devices, which are hip-worn tracking devices that cache their data locally for later retrieval by our study coordinators
+- [Ethica](Ethica) uses a smartphone app to collect telemetry and survey data from registered participants and cache it on secure servers until it can be migrated to [ComputeCanada](ComputeCanada) upon completion of the study
+- [Polygon](Polygon) (formerly known as [Treksoft](Polygon)) provides our coordinators with a participant management portal and also manages a survey engine that we use to gather map-based survey data from participants (Maybe $zoe can provide a more accurate explanation)  
 
 
 ----
