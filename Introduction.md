@@ -19,7 +19,7 @@ Studies within the INTERACT system follow a data flow that divides the process i
 5. **Digest:** in which the raw data is summarized and annotated with basic metrics to prepare it for analysis by researchers
 
 ## Data Pipeline Infrastructure
-*Describe the resources used to assemble the system: 3rd party partners, institutional services, key technogogies.* ($jeff)
+*Describe the resources used to assemble the system: 3rd party partners, institutional services, key technogogies.* ($jeff,$zoe)
 
 
 ----
