@@ -1,4 +1,4 @@
-''This page is still just rough notes and fragments''
+*This page is still just rough notes and fragments*
 
 ## Goals
 *Describe overall project.  Keep it tight and high level, with links to other sources to provide more detail. Here we should focus on issues that inform the decisions taken within about the data processing itself.* ($zoe?)
