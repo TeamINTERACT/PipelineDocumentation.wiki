@@ -1,0 +1,1 @@
+*Describe the technical parameters of the data gathered by Polygon for us. Remember to discuss both the surveys and the participant metadata.* ($jeff,$zoe)
