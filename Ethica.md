@@ -1,0 +1,1 @@
+*Describe the technical parameters of the telemetry and survey data collected by Ethica* ($jeff,$zoe)
