@@ -8,8 +8,11 @@ Multiple institutions sharing infrastructure to pursue different, structurally s
 
 Managing large datasets, from different sources, is a challenge, and requires significant technical and human resources.
 
-== Coordination ==
-''Describe how the project is organized, with basic roles and responsibilities.'' ($zoe?)
+== Roles and Responsibiliteies ==
+''Describe how the project is organized, with basic roles and responsibilities.''
+''Research network with local coordinator in each city who spearheads participant liaison, device assignments, data partner liaison, metadata collection, and telemetry data collection phase.''
+''Data partners who provide services for collecting metadata, telemetry data, and/or survey data from participants.''
+''Data wrangler(s) who work with coordinators and data partners to ensure smooth migration of collected data to ComputeCanada and then oversee the verification, cleaning and integration of the data streams into a form ready for researchers.''
 
 == Data Pipeline Broken Into Distinct Phases ==
 ''Summarize steps of the pipeline: recruit, collect, migrate, ingest, digest'' ($jeff)
