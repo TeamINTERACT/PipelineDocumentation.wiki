@@ -19,10 +19,6 @@ Studies within the INTERACT system follow a data flow that divides the process i
 ## Data Pipeline Infrastructure
 *Describe the resources used to assemble the system: 3rd party partners, institutional services, key technogogies.* ($jeff,$zoe)
 ### Data Collection Partners
-- SenseAnalytics provides INTERACT with [SenseDoc](SenseDoc) devices, which are hip-worn tracking devices that cache their data locally for later retrieval by our study coordinators
-- [Ethica](Ethica) uses a smartphone app to collect telemetry and survey data from registered participants and cache it on secure servers until it can be migrated to [ComputeCanada](ComputeCanada) upon completion of the study
+- SenseAnalytics provides INTERACT with [SenseDoc](SenseDoc) devices, which are hip-worn tracking devices that cache [their telemetry data](SenseDoc) locally for later retrieval by our study coordinators
+- [Ethica](Ethica) uses a smartphone app to collect [telemetry and survey data](Ethica) from registered participants and cache it on secure servers until it can be migrated to [ComputeCanada](ComputeCanada) upon completion of the study
 - [Polygon](Polygon) (formerly known as [Treksoft](Polygon)) provides our coordinators with a participant management portal and also manages a survey engine that we use to gather map-based survey data from participants (Maybe $zoe can provide a more accurate explanation)  
-
-
-----
-($sketched)
