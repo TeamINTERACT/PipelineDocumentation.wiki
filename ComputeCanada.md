@@ -1,0 +1,1 @@
+*Provide a basic description of the role played by ComputeCanada in the Canadian big-data research landscape and the specific services we use them for.* ($jeff)
