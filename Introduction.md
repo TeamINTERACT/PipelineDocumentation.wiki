@@ -1,9 +1,14 @@
 ## Goals
 The INTErventions, Research, and Action in Cities Team ([INTERACT](teaminteract.ca)) is a pan-Canadian collaboration of scientists, urban planners, and citizens uncovering the impact of urban changes on health and equity. Our aims are: 
+
 **1. Understand Context**: We use concept mapping to capture the vision and perceptions of diverse stakeholders, helping to drive successful implementation of change.
+
 **2. Measure Change**: Citizens share data through online questionnaires and mobile technology, while stakeholders feed our geographic information system with data on urban change, allowing us to track the impact of an intervention over time.
+
 **3. Analyze Impact**: Using quantitative and qualitative methods, we conduct longitudinal analyses to determine the impact of urban form interventions on physical activity, social participation,well-being, and related health inequalities.
+
 **4. Mobilize Knowledge**: INTERACT supports stakeholders with evidence and recommends local actions to promote the design of smart, sustainable and healthy cities for all.
+
 
 *Describe overall project.  Keep it tight and high level, with links to other sources to provide more detail. Here we should focus on issues that inform the decisions taken within about the data processing itself.* ($zoe? $jeff see my additions above)
 
