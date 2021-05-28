@@ -1,5 +1,5 @@
 ## Goals
-The INTErventions, Research, and Action in Cities Team ([INTERACT](teaminteract.ca)) is a pan-Canadian collaboration of scientists, urban planners, and citizens uncovering the impact of urban changes on health and equity. Our aims are: 
+The INTErventions, Research, and Action in Cities Team ([INTERACT](https://teaminteract.ca/)) is a pan-Canadian collaboration of scientists, urban planners, and citizens uncovering the impact of urban changes on health and equity. Our aims are: 
 
 **1. Understand Context**: We use concept mapping to capture the vision and perceptions of diverse stakeholders, helping to drive successful implementation of change.
 
