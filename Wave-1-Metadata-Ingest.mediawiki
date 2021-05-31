@@ -1,4 +1,4 @@
-During Wave 1, the process of collecting and ingesting metadata was still being developed, so it was an ongoing process. As new issues were identified, the process was updated to handle the new edge cases, and in some cases, scripts were written to assist with either identifying or correcting those issues in the future.
+During Wave 1, the process of collecting and ingesting metadata was still being developed, so it was an evolving process. As new issues were identified, the process was updated to handle the new edge cases, and in some cases, scripts were written to assist with either identifying or correcting those issues in the future.
 
 The result was a fairly manual process that took place in several distinct steps, as outlined below:
 
