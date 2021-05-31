@@ -10,8 +10,8 @@ Since the data manager was working on linux servers and had no way to run Window
 
 == Convert XSLX to CSV ==
 Conversion of .xls and .xlsx files into CSV was done inconsistently. There were 3 main methods used, but these were not documented on a case-by-case basis.
-* Some coordinators exported CSV directly from Excel and uploaded that
-* Some were converted by the data manager by first loading them into LibreOffice and then exporting CSV from there
+* Some coordinators exported CSV from Excel and uploaded that directly
+* Some were converted by the data manager by first loading them into [[LibreOffice|https://www.libreoffice.org/discover/libreoffice/]] and then exporting CSV from there
 * Some were converted on the command line using [[xlsx2csv|https://github.com/dilshod/xlsx2csv]], version 0.7.6.
 
 == Normalize CSV ==
