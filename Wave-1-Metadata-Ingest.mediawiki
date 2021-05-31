@@ -1,0 +1,13 @@
+Wave 1 ingest of participant metadata was a multi-step process
+
+== Receive Excel file from coordinator ==
+Files were uploaded to [[ComputeCanada]] by the city coordinators, each accompanied by a companion MD5 checksum file. Upon being notified that a new upload was ready, the data manager first verified the checksum and requested a new upload if they were found not to match. 
+
+== Convert XSLX to CSV ==
+Conversion of .xls and .xlsx files into CSV were done using [[xlsx2csv|https://github.com/dilshod/xlsx2csv]], version 0.7.6.
+
+== Normalize CSV ==
+As manually created and maintained documents, the tracking spreadsheets often contained inconsistencies that had to be resolved before the data could be ingested into a database table. Dates and serial numbers were not always entered in a consistent format. In some columns, some entries were in string format while others were numeric. When unusual circumstances arose with a particular entry, this was sometimes documented by adding explanatory text within the data field. Some fields were accidentally omitted, digits were transposed, and in a couple of cases, user-ids were accidentally swapped between two different users. Additionally, the column names used in the documents were not consistent between cities, so these two had to be normalized.
+
+This was largely a manual process. After converting the Excel file into a CSV file, the data manager went through the CSV and executed the changes by hand. Not every individual change was documented, but with each revision pass, a new copy of the CSV file was made, so the history of each file can still be examined.
+
