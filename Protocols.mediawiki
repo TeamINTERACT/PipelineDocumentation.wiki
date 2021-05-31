@@ -51,6 +51,7 @@ Actual ingest is a semi-interactive process, governed by a JupyterNotebook, that
 # Congratulations, you have now completed an ingest cycle.
 
 == SenseDoc Participant Metadata ==
+[[Wave-1-Metadata-Collection]]
 
 == Ethica Telemetry ==
 
