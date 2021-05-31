@@ -35,9 +35,11 @@ Also, in a few cases, it was discovered that either the spreadsheet, or the tele
 == Ingesting the Metadata Table ==
 Once all the data has been cleaned, checked, and verified, the process of actually loading the metadata CSV into the DB is rather simple. A script called [[load_sdlinkage]] reads each row of the CSV file and for rows not flagged as test users or otherwise ignorable, the record is written into the DB in the portal_dev.sensedoc_assignments table.
 
-* '''interact_id''' integer
-* '''sensedoc_serial''' integer
-* '''city_id''' integer
-* '''wave_id''' integer
-* '''started_wearing''' text (YYYY-MM-DD)
-* '''stopped_wearing''' text (YYYY-MM-DD)
+{|
+|'''interact_id'''|integer|-
+|'''sensedoc_serial'''|integer|-
+|'''city_id'''|integer|-
+|'''wave_id'''|integer|-
+|'''started_wearing'''|text (YYYY-MM-DD)|-
+|'''stopped_wearing'''|text (YYYY-MM-DD)
+|}
