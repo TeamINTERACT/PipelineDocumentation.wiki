@@ -31,3 +31,13 @@ In some cases, users who contributed telemetry data to the study were omitted fr
 To identify these situations, a script called [[linkage_verify]] was created. It takes two inputs: the path to a CSV metadata file, and the path to a directory that contains the telemetry data for all the users in the study. The script reviews all records at both locations and compares a mismatch list, identifying which user records are missing telemetry and which telemetry records have no registered users. This list is then presented to the data manager, who consults with the city coordinator to classify these gaps. In cases where legitimate users had been inadvertently omitted from the metadata list, the coordinator was able to supply the missing information, which the data manager then added to the metadata CSV. In cases where the telemetry data was missing, the coordinator's information allowed the data manager to mark those records as either "did not complete" or "test user", which allowed the ingest process to handle them accordingly.
 
 Also, in a few cases, it was discovered that either the spreadsheet, or the telemetry data filenames had been given incorrect information, and wayward telemetry data was then reunited with the appropriate participant by correcting the erroneous entry.
+
+== Ingesting the Metadata Table ==
+Once all the data has been cleaned, checked, and verified, the process of actually loading the metadata CSV into the DB is rather simple. A script called [[load_sdlinkage]] reads each row of the CSV file and for rows not flagged as test users or otherwise ignorable, the record is written into the DB in the portal_dev.sensedoc_assignments table.
+
+* interact_id bigint
+* sensedoc_serial int
+* city_id int
+* wave_id int
+* started_wearing date
+* stopped_wearing date
