@@ -7,7 +7,7 @@ In early studies, this information was collected manually by coordinators and sa
 * [[Wave 1 Metadata Collection]]
 * [[Wave 1 Metadata Ingest]]
 
-Beginning part way into Wave 2, a portal was created at Treksoft for coordinators to use for tracking participant information. This provides a consistent data format across all cities, and eliminates the data normalization step. CSV files are now downloaded directly from Treksoft at the end of each study and ingested into the DB. 
+Beginning part way into Wave 2, a portal was created at Treksoft for coordinators to use for tracking participant information. This provides a consistent data format across all cities, and eliminates the data normalization step. CSV files are now downloaded directly from Treksoft at the end of each study and ingested into the DB.
 * [[Wave 2 Metadata Collection]]
 * [[Wave 2 Metadata Ingest]]
 
