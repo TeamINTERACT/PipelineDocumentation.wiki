@@ -7,7 +7,7 @@ Files were uploaded to [[ComputeCanada]] by the city coordinators, each accompan
 
 In most cases, the checksum was produced on Windows-based desktop computers, using a GUI tool called [[ExactFile|https://www.exactfile.com/]], but the checksum itself is a simple MD5 fingerprint, so in some cases, the checksums were produced using other tools, so long as they conformed to the MD5 protocol. ''($zoe do we have the upload protocol document available somewhere that we can link to?)''
 
-Since the data manager was working on linux servers and had no way to run Windows-based GUI apps, a simple Python script called [[exactfile-verify|]] was created to validate the checksums. 
+Since the data manager was working on linux servers and had no way to run Windows-based GUI apps, the checksums were validating using the Linux standard [[md5sum tool|https://man7.org/linux/man-pages/man1/md5sum.1.html]].
 
 
 == Convert XSLX to CSV ==
