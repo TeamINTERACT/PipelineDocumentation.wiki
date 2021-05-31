@@ -23,7 +23,7 @@ Unpacking all of these into rectangular data records was a largely manual proces
 Once the metadata was in a consistent format, it was then verified against the information contained in the telemetry files using a number of different techniques.
 
 === Inconsistent Date Formats ===
-A date like 2017-21-06 is very clearly in YYYY-DD-MM format, but what about 2017-02-03? Is that February 3 or March 2? Unfortunately, it was  discovered that some spreadsheets had not been written with a consistent date scheme, so they had to be corrected. To do this, a script called [[linkage_date_correct]] was created to compare the dates encoded into the CSV file against those actually recorded in the participant's telemetry data. If those dates differed, the script allowed the data manager to quickly correct the CSV record.
+A date like 2017-21-06 is very clearly in YYYY-DD-MM format, but what about 2017-02-03? Is that February 3 or March 2? Unfortunately, it was  discovered that spreadsheet entries had not all been made with the same date scheme, so they had to be corrected. To do this, a script called [[linkage_date_correct]] was created to compare the dates encoded into the CSV file against those actually recorded in the participant's telemetry data. If those dates differed, the script allowed the data manager to quickly correct the CSV record.
 
 === Incomplete and/or Spurious Metadata ===
 In some cases, users who contributed telemetry data to the study were omitted from the tracking spreadsheet. Or conversely, some users who were registered for the study contributed no data. Additionally, some records were created by staff as a way to test the system, but needed to be filtered out before ingesting the telemetry, as they were not actually part of the study.
