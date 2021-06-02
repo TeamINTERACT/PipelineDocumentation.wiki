@@ -3,6 +3,7 @@ There are 5 streams of data that need to be managed in the creation of our datas
 # [[SenseDoc Telemetry]]: GPS and XL data captured by a hip-worn capture device
 # [[Ethica Telemetry]]: GPS and XL data captured by the user's phone
 # [[Ethica Surveys]]: 
-# [[Treksoft Surveys]]
+# [[Treksoft Surveys]]:
 
 And tying these all together is the [[IID Protocol|INTERACT ID number]], assigned to each user when they join the study.
+
