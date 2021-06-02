@@ -1,5 +1,13 @@
 ''Rough sketch of documentation describing the protocols, scripts, processes, and procedures''
 
+There are 5 streams of data that need to be managed in the creation of our datasets: 
+# participant metadata
+# sensedoc telemetry
+# ethica telemetry
+# ethica surveys
+# treksoft surveys
+
+
 == Interact IDs ==
 # Initial generation scheme
 # TrekSoft generation scheme
