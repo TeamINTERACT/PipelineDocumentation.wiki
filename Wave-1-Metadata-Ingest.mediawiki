@@ -5,7 +5,7 @@ The result was a fairly manual process that took place in several distinct steps
 == Receive Excel file from coordinator ==
 Files were uploaded to [[ComputeCanada|https://www.computecanada.ca/research-portal/]] by the city coordinators, each accompanied by a companion MD5 checksum file. Upon being notified that a new upload was ready, the data manager first verified the checksum and requested a new upload if they were found not to match.
 
-In most cases, the checksum was produced on Windows-based desktop computers, using a GUI tool called [[ExactFile|https://www.exactfile.com/]], but the checksum itself is a simple MD5 fingerprint, so in some cases, the checksums were produced using other tools, so long as they conformed to the MD5 protocol. ''($zoe do we have the upload protocol document available somewhere that we can link to?)''
+In most cases, the checksum was produced on Windows-based desktop computers, using a GUI tool called [[ExactFile|https://www.exactfile.com/]], but the checksum itself is a simple MD5 fingerprint, so in some cases, the checksums were produced using other tools, so long as they conformed to the MD5 protocol. ''($zoe do we have the upload protocol document available somewhere that we can link to? $jeff: from $zoe, it's not online, but we have a word version, yes. )''
 
 Since the data manager was working on linux servers and had no way to run Windows-based GUI apps, the checksums were validating using the Linux standard [[md5sum tool|https://man7.org/linux/man-pages/man1/md5sum.1.html]].
 
