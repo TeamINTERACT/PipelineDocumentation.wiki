@@ -1,6 +1,8 @@
 There are 5 streams of data that need to be managed in the creation of our datasets: 
-# [[Participant Metadata]]: id number, contact info, address, etc.
+# [[Participant Metadata]]: name, contact info, address, etc.
 # [[SenseDoc Telemetry]]: GPS and XL data captured by a hip-worn capture device
 # [[Ethica Telemetry]]: GPS and XL data captured by the user's phone
 # [[Ethica Surveys]]: 
 # [[Treksoft Surveys]]
+
+And tying these all together is the [[INTERACT ID number|IIDProtocol]], assigned to each user when they join the study.
