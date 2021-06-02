@@ -8,5 +8,4 @@ This wiki is organized into four major sections:
 # [[Data Sinks]], which are the various servers and environments in which the data resided or through which it passed; and 
 # [[Protocols]], which are the scripts, processes, and procedures used to move the data between the various sources and sinks.
 
-----
-($complete)
+'''''Having looked over the growing wiki, I think I need to pare it down. In trying to be thorough, I've made it too complicated, so it doesn't serve its primary purpose: documenting the steps of the ingest process itself.'''''
