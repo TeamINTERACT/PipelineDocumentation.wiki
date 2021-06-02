@@ -54,14 +54,14 @@ sensedoc3_id
 sensedoc3_wear_start_date 
 sensedoc3_wear_end_date notes
 
-## Polygon / Treksoft 
+### Polygon / Treksoft 
 
 New participants sign up to the study through the Polygon Questionnaire portal. Upon signing up, they provide their metadata, notably their name, email, address, and phone number. 
 They are automatically assigned an INTERACT ID by Polygon, following the [IID Protocol](https://github.com/TeamINTERACT/PipelineDocumentation/wiki/IID-Protocol). 
 Returning participants are invited to log back in to the Polygon portal. Their metadata is pre-seeded into the database by the research team.
 
 
-## Ethica 
+### Ethica 
 
 ($jeff- describe Yakitori / polygon connection)
 
@@ -77,7 +77,7 @@ To authorize a participant, you must invite them to the study on the Ethica dash
 
 
 
-## SenseDoc
+### SenseDoc
 
 Participants who opt to use the SenseDoc receive an automated email inviting them to contact the coordinator to arrange for device pick up. The coordinator manages the distribution and retrieval of the SD devices, using a local CSV sheet. Once the SenseDoc data is downloaded to the local university servers, the coordinator enters the SD device number and the wear dates, as reported in the participant log book. 
 SD data is then uploaded to Compute Canada and safely deleted from the local server.
