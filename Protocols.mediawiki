@@ -5,4 +5,4 @@ There are 5 streams of data that need to be managed in the creation of our datas
 # [[Ethica Surveys]]: 
 # [[Treksoft Surveys]]
 
-And tying these all together is the [[INTERACT ID number|IIDProtocol]], assigned to each user when they join the study.
+And tying these all together is the [[IID Protocol|INTERACT ID number]], assigned to each user when they join the study.
