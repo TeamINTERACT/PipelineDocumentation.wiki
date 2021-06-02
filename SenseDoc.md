@@ -14,29 +14,43 @@ Uploaded batches include the telemetry data itself, plus an MD5 checksum for eac
 
 After accepting an uploaded file, it is then given a "provenance sidecar," based on the checksum provided by the coordinator. This sidecar then moves around the system along with the data file itself and can be used at any time to verify that the file has not been altered since it was first produced. Additionally, if a change is made to the file, the sidecar can be updated with a new checksum, as well as an explanation of what changed. This is handled by our [[ProvLog]] system, and provides provenance tracking for the lifecycle of all the data files that are part of our pipeline.
 
-## Ingest Prep 
+## Manual Ingest Prep 
+Before data is actually ingested, a number of verification and normalization steps are conducted first to ensure that the ingest can proceed successfully.
 
-* Once the files have been fully verified, they need to be normalized for ingest:
-  * all files are copied to /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
-  * This permanent_archive is then organized into a canonical file hierarchy, with data from each contributor stored in its own folder, named as {IID}_{DEVICEID}
-  * Within each user-device folder, verify that the crucial file for ingest present: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
-* The normalized permanent_archive files are then added to our ProvLog system, which scans every night to ensure that all files still match the checksums they were uploaded with and have not been deleted or altered on disk during the course of working with them
-  * This is done by running: provlog -m "Adding to ProvLog after validating upload checksum" -T DIRNAME
-  * If any changes are detected to logged files on disk, a message is sent to the data manager, who investigates and either restores the data files from backup, or updates the ProvLog record to explain the change, thus ensuring a complete manifest of data changes
+* files migrated to the incoming_data folder are copied to the permanent_archive area
+** /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
+* This permanent_archive folder is then organized into a canonical file hierarchy, with data from each contributor stored in its own folder, named as {IID}_{DEVICEID}
+* Within each user-device folder, we verify that the crucial ingest file is present: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
+* The normalized permanent_archive files are then added to our ProvLog system, which scans every night to ensure that all files always match the checksums they were uploaded with and have not been deleted or altered on disk during the course of working with them
+  * This is done by running: provlog -T DIRNAME
+  * If any changes are ever detected in any logged files on disk, a message is sent to the data manager, who investigates and either restores the data files from backup, or updates the ProvLog record to explain the change, thus ensuring a complete manifest of data changes
+
+* The participant metadata is placed into the permanent_archive folder, in a file called /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/linkage.csv
+** It's called this because it provides the linkage between the participants and the device ids they were issued
+
+## Guided Ingest Prep
+With the data files all in the correct place, with the expected names, the data manager can then begin to process the Jupyter Notebook that governs the ingest process.
+
+* Edit the parameter assignments in the first code block of the notebook to set the wave_id and city_id being ingested
+
+The next few blocks of the notebook will conduct some additional analyses to find gaps and conflicts in the data so they can be fixed prior to ingest.
+
+* All expected files are confirmed to be present and named correctly
+* The incoming linkage data is confirmed to be well-formed
+* Each expected participant has corresponding telemetry data in the permanent_archive folder
+* All telemetry data found in the permanent_archive folder corresponds to a known participant
+
+Any problems found by these tests are reported to the data manager who then consults with the regional coordinator to fix the discrepancies. The most common problem found here is to find a user in the linkage table who produced no data in the telemetry folders. These are usually cases where a coordinator created a dummy account to use for testing. But since they did not actually wear a device, there is no telemetry to go with the account. In these cases, the user record must be marked by putting the word 'ignore' in the data_disposition field of the linkage table, which instructs the ingest system to ignore that user record entirely.
+
+Once the validation block of the Jupyter Notebook passes cleanly, reporting no unexpected conditions in the data, the actual ingest blocks can be run.
 
 ## Ingest
-Actual ingest is a semi-interactive process, governed by a JupyterNotebook, that walks the data manager through some preliminary data validation steps and then finally performs the ingest, loading the user linkage information and telemetry files into the relevant tables in the DB.
+First, the linkage data will be loaded into the DB table (portal_dev.sensedoc_assignments). This is a straightforward process of...
 
-* Create a new copy of the notebook '''(called?)''' and rename it as '''(format?)'''
-* Edit the parameter assignments in the first code block to set the wave, city, folder paths, etc.
-* The first few blocks simply declare variables and functions that will be used lower down
-* The next section of blocks perform a series of data validation tests:
-  * All expected files are present and named correctly
-  * The incoming account linkage data is well-formed
-  * All linked user accounts have corresponding telemetry data in the permanent_archive folder
-  * All telemetry found in the permanent_archive folder is expected, and has a corresponding user account in the linkage table
-  * Any unmatched, unexpected, or ill-formed data found at this stage '''must be corrected''', usually through consultation with the coordinator
-    * Linkage table records for non-legitimate users (such as test accounts, coordinator accounts, etc) must be skipped during ingest, which can be accomplished by putting the word 'ignore' in the data_disposition field for that user record '''(which schema.table?)'''
+Then the notebook will proceed to loading the telemetry files.
+
+Loading telemetry files is a bit more complicated...
+
 * The last few sections perform the actual ingest
   * In the first pass, the raw telemetry files are loaded into a temporary DB table
   * In the next block, that temporary table is cross-linked with the proper IID, based on the mapping from the device id found in the linkage table
