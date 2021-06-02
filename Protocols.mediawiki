@@ -1,8 +1,6 @@
 There are 5 streams of data that need to be managed in the creation of our datasets: 
-# [[Participant Metadata]]
-# [[SenseDoc Telemetry]]
-# [[Ethica Telemetry]]
-# [[Ethica Surveys]]
+# [[Participant Metadata]]: id number, contact info, address, etc.
+# [[SenseDoc Telemetry]]: GPS and XL data captured by a hip-worn capture device
+# [[Ethica Telemetry]]: GPS and XL data captured by the user's phone
+# [[Ethica Surveys]]: 
 # [[Treksoft Surveys]]
-
-(Page of older clippings: [[OldClippings]])
