@@ -17,21 +17,52 @@ After accepting an uploaded file, it is then given a "provenance sidecar," based
 ## Manual Ingest Prep 
 Before data is actually ingested, a number of verification and normalization steps are conducted first to ensure that the ingest can proceed successfully.
 
-* files migrated to the incoming_data folder are copied to the permanent_archive area
-** /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
-* This permanent_archive folder is then organized into a canonical file hierarchy, with data from each contributor stored in its own folder, named as {IID}_{DEVICEID}
-* Within each user-device folder, we verify that the crucial ingest file is present: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
-* The normalized permanent_archive files are then added to our ProvLog system, which scans every night to ensure that all files always match the checksums they were uploaded with and have not been deleted or altered on disk during the course of working with them
-  * This is done by running: provlog -T DIRNAME
-  * If any changes are ever detected in any logged files on disk, a message is sent to the data manager, who investigates and either restores the data files from backup, or updates the ProvLog record to explain the change, thus ensuring a complete manifest of data changes
+1. Files that were migrated to the incoming_data folder are copied to the permanent archive area
+   * The folder path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
+1. This folder is then organized into a canonical hierarchy, with data from each contributor stored in its own subfolder
+   * The subfolders are named: {IID}_{DEVICEID}
+1. Within each user-device subfolder, we verify that the crucial SDB file is present
+   * SDB files are named: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
+1. The normalized permanent_archive files are then added to our ProvLog system, which scans every night to ensure that all files always match the checksums they were uploaded with and have not been deleted or altered on disk during the course of working with them
+   * An entire directory can be added to the monitoring system with the command: provlog -T {ROOTDIR}
+   * If any changes are ever detected in any logged files on disk, a message is sent to the data manager, who investigates and either restores the data files from backup, or updates the ProvLog record to explain the change, thus ensuring a complete manifest of data changes is attached to each contributing file
+1. The participant metadata is also placed into the permanent_archive folder
+   * The file path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/linkage.csv
+   * It's called this because it provides the linkage between the participants and the device ids they were issued
 
-* The participant metadata is placed into the permanent_archive folder, in a file called /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/linkage.csv
-** It's called this because it provides the linkage between the participants and the device ids they were issued
+## Guided Ingest
+Once the data files are all in the correct place, with the expected names, the data manager can launch the guided process to complete the ingest. The first step is to set up the Jupyter Notebook that will govern the process.
 
-## Guided Ingest Prep
-With the data files all in the correct place, with the expected names, the data manager can then begin to process the Jupyter Notebook that governs the ingest process.
+### Setting up the Jupyter Notebook
 
-* Edit the parameter assignments in the first code block of the notebook to set the wave_id and city_id being ingested
+1. Getting Jupyter Notebooks set up properly is outside the scope of this document, but we have explored two different configurations to date:
+   * Running Jupyter Lab directly on the ComputeCanada cluster
+      * Faster run-times
+      * Harder to set up
+      * Prone to frequent delays that can impede efficient workflow
+   * Running Jupyter Lab on a local machine, with remote SSH mounts to the CC file system and PostgreSQL instance
+      * Easier to set up
+      * More responsive workflow
+      * Slower execution of data-heavy operations
+1. Set up your environment variables
+   * $SQL_LOCAL_SERVER and $SQL_LOCAL_PORT will depend on which configuration you chose above for Jupyter Lab
+   * $SQL_USER should be set to your ComputeCanada userid
+   * $INGEST_CITY should be the integer code for the city you'll be ingesting (Victoria=1, Vancouver=2, Saskatoon=3, Montreal=4)
+   * $INGEST_WAVE should be the integer wave number that you'll be ingesting
+1. Once everything is configured, launch Jupyter Lab and open a copy of Ingest-SenseDoc-Wave2-Protocol.ipynb
+
+The guided process will be an iterative process in which you work your way down the series of code blocks in the document, executing each one until it runs cleanly, and then moving on to the next block. Note that every block of executable code is followed by an **after running the block** section that explains what you should see in the output of the previous section, and what to do if problems are reported.
+
+### Block 1: Parameters
+The whole point of normalizing the filenames, paths, and data bundles was to allow the same code to be used each time, regardless of which wave or city is being ingested. This block is where those values are initialized from the environment variables, and a few other frequently used variables are set up.
+
+As a rule, you will not have to change anything here, but there may be special cases. In particular, there may be cases where the file structures do not conform precisely to the standard laid out above, so you might have to tweak file paths here.
+
+*Important: Never, under any circumstances code passwords or userids directly into this notebook. Remember that this document is hosted publicly on GitHub. Sharing security codes in this way would be a breach of our privacy protocol.*
+
+**Run the block and then read note that follows. Confirm that everything ran as expected before moving on.**
+
+1. Edit the parameter assignments in the first code block of the notebook to set the wave_id and city_id being ingested
 
 The next few blocks of the notebook will conduct some additional analyses to find gaps and conflicts in the data so they can be fixed prior to ingest.
 
