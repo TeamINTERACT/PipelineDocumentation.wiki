@@ -15,7 +15,7 @@ Beginning part way into Wave 2, a portal was created at Treksoft for coordinator
 
 == Treksoft Registration ==
 
-Treksoft generates an ID for each session. As of 2020, they also generate the INTERACT ID for eligible participants which serves to link all data source registration to one ID. 
+Treksoft generates an ID for each session. As of 2020, they also generate the INTERACT ID for eligible participants which serves to link all data source registration to one ID. At the eligibility survey step, participants provide their full name, address, phone number and email. This information is displayed on the participant management dashboard. 
 
 == Ethica Registration ==
 
