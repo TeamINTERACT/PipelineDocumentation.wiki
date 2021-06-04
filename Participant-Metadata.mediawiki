@@ -15,4 +15,10 @@ Beginning part way into Wave 2, a portal was created at Treksoft for coordinator
 
 == Treksoft Registration ==
 
+Treksoft generates an ID for each session. As of 2020, they also generate the INTERACT ID for eligible participants which serves to link all data source registration to one ID. 
+
 == Ethica Registration ==
+
+Participants sign up to the Ethica App with the same email they used to register for the study through the Treksoft portal. Upon signing up, Ethica assigns them an ID (4 or 5 digit ID). Participant metadata is avaialble on the Ethica dashboard (notably, name, email, operating system, phone type)
+
+Prior to 2018, coordinators manually entered a participant's Ethica ID into a locally saved participant management spreadsheet to link registrations. Since 2020, the link between Ethica and other data sources (Treksoft, SenseDoc) is automated (see [[Wave 2 Metadata Collection]]) 
