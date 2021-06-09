@@ -1,6 +1,6 @@
-''This page summarizes the highlights of the different ways user metadata is collected. (Note: User metadata consists primarily of identity and contact information. Demographic details are collected separately as part of the survey datastream.)''
+''This page summarizes the different ways user metadata is collected. (Note: User metadata consists primarily of identity and contact information. Demographic details are collected separately as part of the survey datastream.)''
 
-Information about each participant was gathered from a number of different sources.
+Participant metadata is gathered from a number of different sources:
 
 == INTERACT Registration ==
 In early studies, this information was collected manually by coordinators and saved in a local spreadsheet in each city. This information was then uploaded to [[ComputeCanada]] at the end of the study. Each coordinator used a slightly different nomenclature for their data, so they were converted to CSV and normalized before being ingested into the DB.
