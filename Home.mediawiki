@@ -4,5 +4,5 @@ The objective of this wiki is to provide a guide for anyone trying to repeat INT
 
 To understand the Data Collection process, see SOME DOCUMENT. ($zoe?)
 
-For the Data Digest Process, wherein raw data is summarized into ToP tables, see OTHER DOCUMENT. ($kole?)
+For the Data Digest Process, wherein raw data is summarized into ToP tables, see PAGE or OTHER DOCUMENT. ($kole?)
 
