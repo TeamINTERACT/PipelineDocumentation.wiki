@@ -1,5 +1,8 @@
-== INTERACT Data Collection Pipeline ==
-'''''Having looked over the previous version, it needed to be pared down. In trying to be thorough, I'd made it too complicated, so it didn't serve its primary purpose: documenting the steps of the ingest process itself. This new take (as of Jun 1) will focus specifically on ingest, and ignore motivations, contexts, and other background information that can be added later, if nec.'''''
+== INTERACT Data Ingest Pipeline ==
 
-The objective of this wiki is to provide a guide for anyone trying to understand INTERACT's data migration and ingest process. In the interest of staying focused, there is currently only one major subsection: the [[Protocols]] page.
+The objective of this wiki is to provide a guide for anyone trying to repeat INTERACT's data ingest process. 
+
+To understand the Data Collection process, see SOME DOCUMENT. ($zoe?)
+
+For the Data Digest Process, wherein raw data is summarized into ToP tables, see OTHER DOCUMENT. ($kole?)
 
