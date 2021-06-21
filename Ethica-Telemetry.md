@@ -1,8 +1,10 @@
-_This file was copied from the SenseDoc page, so that I can use it as a template for filling out the content. I'll remove this note once it has been adapted to Ethica._
+_This file was copied from the SenseDoc page, to serve as a template for the Ethica version. I'll remove this note once it has been adapted to Ethica._
 
-The SenseDoc is a research grade multisensor device, made by MobySens, and used for mobility (GPS) and physical activity (accelerometer) tracking. These data are collected continuously and allow us to measure location-based physical activity and infer transportation mode.
+Ethica is a research-grade smartphone app, made by Ethica Research?, and used for mobility (GPS) and physical activity (accelerometer) tracking. These data are collected in a 1-in-5 duty cycle (1 minute on, 4 minutes idle) and allow us to measure location-based physical activity and infer transportation mode.
 
-The data fields collected by the SenseDoc can be found on [INTERACT's Data Dictionary](https://teaminteract.ca/ressources/INTERACT_datadict.html#sensedoc_title)
+The data fields collected by the Ethica app can be found on [INTERACT's Data Dictionary](https://teaminteract.ca/ressources/INTERACT_datadict.html#ethica_title)
+
+_**adapted to here**_ 
 
 ## Collection/Extraction
 Data is pulled from the individual devices by the regional coordinator, using an extraction tool provided by MobySens. While this extraction includes the proprietary raw data files, they are also coalesced into a SQLite3 DB file (and given a .sdb extension) for more efficient manipulation. Our migration process preserves those raw data files, but the ingest process is built against the SDB files, since they are in a much more consumable form.
