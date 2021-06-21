@@ -15,29 +15,26 @@ At the close of a study, the cached data is exported by Ethica Data into zipped 
 1. Wait at least 48 hours after receiving and validating the files, to ensure that the new files have been captured by Compute Canada's nightly backup system twice.
 1. Conduct a random secondary verification of the downloaded zip files by unzipping a few of them and viewing the contained CSV files to ensure that they are indeed CSV files and appear to have credible looking data. (In the case of Wave 2, the zip files correctly contained CSV files, but they were erroneously given .zip extensions. This suggests that their export process is ad-hoc and we should be certain we have real data before it gets purged from their systems.)
 
-Note: Due to the way they are managed and distributed, SenseDoc devices capture data from our project coordinators as well as from the participant they are assigned to, so a wear date window was tracked to allow us to select only the telemetry contributed by the participants themselves. But since Ethica data comes directly from the user's phone, there is no need to filter out extraneous contributors, so there are no wear dates associated with Ethica participants and no pre-filtering done at ingest time.
-
-_**adapted to here**_ 
-
-Uploaded batches include the telemetry data itself, plus an MD5 checksum for each file. The checksums were computed on the coordinator's local machine prior to upload, so it can be used by the data manager to verify the success of the upload once it is received on ComputeCanada. If any verification problems are found, the damaged files are re-uploaded and reverified, and only marked as accepted once the problem has been corrected and the checksums match.
-
-After accepting an uploaded file, it is then given a "provenance sidecar," based on the checksum provided by the coordinator. This sidecar then moves around the system along with the data file itself and can be used at any time to verify that the file has not been altered since it was first produced. Additionally, if a change is made to the file, the sidecar can be updated with a new checksum, as well as an explanation of what changed. This is handled by our [[ProvLog]] system, and provides provenance tracking for the lifecycle of all the data files that are part of our pipeline.
+After the zip files have been validated, they are each given a "provenance sidecar." This sidecar file then moves around the system along with the data file itself and can be used at any time to verify that the file has not been altered since it was first collected. Additionally, if a change is made to the data file, the sidecar can be updated with a new checksum, as well as an explanation of what changed. These sidecars are handled by our [[ProvLog]] system, and provide provenance tracking for the lifecycle of all the data files that are part of our pipeline.
 
 ## Manual Ingest Prep 
+Note: Due to the way they are managed and distributed, SenseDoc devices capture data from our project coordinators as well as from the participant they are assigned to, so a wear date window was tracked to allow us to filter out the telemetry not contributed by the participants themselves. But since Ethica data comes directly from the user's phone, there is no need to filter out extraneous contributors, so there are no wear dates associated with Ethica participants and no pre-filtering done at ingest time.
+
 Before data is actually ingested, a number of verification and normalization steps are conducted first to ensure that the ingest can proceed successfully.
 
-1. Files that were migrated to the incoming_data folder are copied to the permanent archive area
-   * The folder path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
-1. This folder is then organized into a canonical hierarchy, with data from each contributor stored in its own subfolder
-   * The subfolders are named: {IID}_{DEVICEID}
-1. Within each user-device subfolder, we verify that the crucial SDB file is present
-   * SDB files are named: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
+1. The raw data files that were migrated to the incoming_data folder are copied to the permanent archive area
+   * The folder path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/Ethica/raw
+1. Some cities are organized with multiple studies (e.g. Montreal has one English study and one French study, conducted simultaneously), so the files within the raw folder are organized by study number and data table name
+   * Files are named {STUDYID}_{TABLENAME}.zip
 1. The normalized permanent_archive files are then added to our ProvLog system, which scans every night to ensure that all files always match the checksums they were uploaded with and have not been deleted or altered on disk during the course of working with them
    * An entire directory can be added to the monitoring system with the command: provlog -T {ROOTDIR}
    * If any changes are ever detected in any logged files on disk, a message is sent to the data manager, who investigates and either restores the data files from backup, or updates the ProvLog record to explain the change, thus ensuring a complete manifest of data changes is attached to each contributing file
-1. The participant metadata is also placed into the permanent_archive folder
+1. The participant metadata (which usually encompasses both SenseDoc and Ethica users) is also placed into the permanent_archive folder
    * The file path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/linkage.csv
-   * It's called this because it provides the linkage between the participants and the device ids they were issued
+   * It's called this because it provides the linkage between the participants and the devices they were issued
+
+
+_**adapted to here**_ 
 
 ## Guided Ingest
 Once the data files are all in the correct place, with the expected names, the data manager can launch the guided process to complete the ingest. The first step is to set up the Jupyter Notebook that will govern the process.
