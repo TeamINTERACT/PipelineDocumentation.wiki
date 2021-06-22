@@ -10,7 +10,7 @@ Data is uploaded by the individual phones multiple times per day and cached on E
 ## Migration
 At the close of a study, the cached data is exported by Ethica Data into zipped CSV files and downloaded to Compute Canada servers by our data manager. The zip files are then validated (command: unzip -t ZIPFILE) to ensure that the contents of the downloaded files still conform to the checksum computed when the files were initially created.
 
-**Important Note:** Once we notify Ethica Data that the files have been received and verified, they purge all the associated data from their systems. For this reason, we take two additional steps before giving such notification:
+**Important Note:** Once we notify Ethica Data that the files have been received and verified, they purge all the associated data tables from their systems. For this reason, we take two additional steps before giving such notification:
 
 1. Wait at least 48 hours after receiving and validating the files, to ensure that the new files have been captured by Compute Canada's nightly backup system twice.
 1. Conduct a random secondary verification of the downloaded zip files by unzipping a few of them and viewing the contained CSV files to ensure that they are indeed CSV files and appear to have credible looking data. (In the case of Wave 2, the zip files correctly contained CSV files, but they were erroneously given .zip extensions. This suggests that their export process is ad-hoc and we should be certain we have real data before it gets purged from their systems.)
