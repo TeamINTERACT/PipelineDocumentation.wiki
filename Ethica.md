@@ -83,7 +83,30 @@ Any problems found by these tests are reported to the data manager who then cons
 
 Once the validation block of the Jupyter Notebook passes cleanly, reporting no unexpected conditions in the data, the actual ingest blocks can be run.
 
-## Ingest
+## Participant Metadata (Linkage table)
+Before telemetry can be loaded, we need to know about the users who produced it. This metadata is primarily used to link the Ethica userid with the Interact_id used to identify participants within our research, which is why it is referred to as the 'linkage' table.
+
+### Validation
+The linkage data is created by project coordinators, who enter much of the data by hand. So the first concern will be to ensure that the data is well formed and complete. The Jupyter Notebook explains these steps in closer detail, but the core idea is that we want to identify three basic edge cases:
+
+1. Dummy user records:  These are records created by project coordinators or other team members and used to test various parts of the data collection system. We want to ignore all data associated with these records, since they are not actual contributors to the study.
+1. Missing telemetry: Some users drop out of the study before contributing any actual data. In other cases, a data file might be logged to an erroneous userid, or it might be missing completely. In all of these cases, we want to flag the situation and attempt to resolve it before proceeding to the ingest stage.
+1. Unknown contributor: In some cases, we receive telemetry data associated with a userid that does not appear in our linkage table. This might be an administrative oversight, a typo in the linkage table, or even a glitch Ethica's data management. In any case, we want to flag these situations and attempt to resolve them before proceeding to the ingest stage.
+
+The data manager runs the linkage validation blocks of the Jupyter Notebook and then works with the project coordinators to correct the anomalies raised. This usually involves making corrections to the linkage file and/or renaming telemetry files. To encode the disposition of problem user records, a column called 'data_disposition' is added to the linkage table. Users who are in fact team members, whose data should be ignored, are given a disposition value of 'ignore', while legitimate participants who produced incomplete or corrupted data are given a disposition of 'cull'.
+
+Once those corrections have been made, the verification step should be run again, and any new or still unresolved issues should be addressed. 
+
+Do not proceed until the verification block runs cleanly and reports no anomalies.
+
+### Ingest of Linkage Table
+Once the linkage data has been validated and cleaned, the content of the linkage file can then be ingested into the linkage table of the DB.
+
+
+, and it includes information about all participants - not just those who produced usable data. So our first step is to examine the data at hand
+## Telemetry Data (GPS and XL tables)
+
+Ingest consists of two phases: ingesting the participant metadata (the linkage file) and then ingesting the telemetry data
 First, the linkage data will be loaded into the DB table (portal_dev.sensedoc_assignments). This is a straightforward process of...
 
 Then the notebook will proceed to loading the telemetry files.
