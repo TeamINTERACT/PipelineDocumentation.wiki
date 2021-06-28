@@ -2,3 +2,4 @@
 * [[Protocols]]
 ** [[Participant-Metadata]]
 ** [[SenseDoc]]
+** [[Ethica]]
