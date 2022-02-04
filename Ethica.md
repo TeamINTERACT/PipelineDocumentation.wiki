@@ -10,6 +10,8 @@ Data is uploaded by the individual phones multiple times per day and cached on E
 ## Migration
 At the close of a study, somebody from the INTERACT team (either the data manaager or the project coordinator) needs to contact Ethica and ask them to send the data.
 
+**TODO:** add details of how the data is delivered, where it is delivered, and what exactly is expected in the file
+
 The cached data will then be exported by Ethica into zipped CSV files and downloaded to Compute Canada servers by our data manager. The zip files are then validated (command: unzip -t ZIPFILE) to ensure that the contents of the downloaded files still conform to the checksum computed when the files were initially created.
 
 **Important Note:** Once we notify Ethica Data that the files have been received and verified, they purge all the associated data tables from their systems. For this reason, we take two additional steps before giving such notification:
