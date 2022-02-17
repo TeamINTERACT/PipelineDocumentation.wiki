@@ -2,7 +2,7 @@ There are 6 streams of data that need to be managed in the creation of our datas
 # [[Participant Metadata]]: name, contact info, address, etc.
 # [[SenseDoc|SenseDoc Telemetry]]: GPS and XL data captured by a hip-worn capture device
 # [[Ethica Telemetry]]: GPS and XL data captured by the user's phone
-# [[Ethica Surveys]]: 
+# [[Ethica Surveys]]: Short, real-time questionnaires sent to the user's phone
 # [[Treksoft Surveys]]:
 # [[Harmonizer]]: a back-end system that matches Ethica users to their Interact ID in the participant portal
 
