@@ -12,9 +12,11 @@ When a participant has completed their collection period, the SenseDoc is return
 
 From time to time during the collection period, batches of these extracted data files are uploaded to ComputeCanada over SSH. Those incoming files are staged in a folder at /projects/def-dfuller/interact/incoming_data/{CITYNAME}/Wave{WAVENUM}/.
 
-Uploaded batches include the telemetry data itself, plus an MD5 checksum for each file. The checksums were computed on the coordinator's local machine prior to upload, so it can be used by the data manager to verify the success of the upload once it is received on ComputeCanada. If any verification problems are found, the damaged files are re-uploaded and reverified, and only marked as accepted once the problem has been corrected and the checksums match.
+Uploaded batches include the telemetry data itself, plus an MD5 checksum* for each file. The checksums were computed on the coordinator's local machine prior to upload, so it can be used by the data manager to verify the success of the upload once it is received on ComputeCanada. If any verification problems are found, the damaged files are re-uploaded and reverified, and only marked as accepted once the problem has been corrected and the checksums match.
 
-After accepting an uploaded file, it is then given a "provenance sidecar," based on the checksum provided by the coordinator. This sidecar then moves around the system along with the data file itself and can be used at any time to verify that the file has not been altered since it was first produced. Additionally, if a change is made to the file, the sidecar can be updated with a new checksum, as well as an explanation of what changed. This is handled by our [[ProvLog]] system, and provides provenance tracking for the lifecycle of all the data files that are part of our pipeline.
+> _(*Note: If the uploaded data is in zip or tar archives, an explicit MD5 is not necessary, as the different packing formats contain built-in checksums that can be validated.)_
+
+After accepting an uploaded file, it is given a "provenance sidecar," based on the associated checksum. This sidecar then moves around the system along with the data file itself and can be used at any time to verify that the file has not been altered since it was first produced. Additionally, if a change is made to the file, the sidecar can be updated with a new checksum, as well as an explanation of what changed. This is handled by our [[ProvLog]] system, and provides provenance tracking for the lifecycle of all the data files that are part of our pipeline.
 
 ## Manual Ingest Prep 
 Before data is actually ingested, a number of verification and normalization steps are conducted first to ensure that the ingest can proceed successfully.
@@ -22,7 +24,8 @@ Before data is actually ingested, a number of verification and normalization ste
 1. Files that were migrated to the incoming_data folder are copied to the permanent archive area
    * The folder path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
 1. This folder is then organized into a canonical hierarchy, with data from each contributor stored in its own subfolder
-   * The subfolders are named: {IID}_{DEVICEID}
+   * Typically, the files extract to directories named {IID}, but some contain data from more than one {DEVICEID}
+   * Consequently, the directories need to be reorganized into unique {IID}_{DEVICEID} pairs with that name
 1. Within each user-device subfolder, we verify that the crucial SDB file is present
    * SDB files are named: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
 1. The normalized permanent_archive files are then added to our ProvLog system, which scans every night to ensure that all files always match the checksums they were uploaded with and have not been deleted or altered on disk during the course of working with them
