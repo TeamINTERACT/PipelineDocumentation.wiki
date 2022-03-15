@@ -21,6 +21,10 @@ After accepting an uploaded file, it is given a "provenance sidecar," based on t
 ## Manual Ingest Prep 
 Before data is actually ingested, a number of verification and normalization steps are conducted first to ensure that the ingest can proceed successfully.
 
+1. The participant metadata needs to be placed into the permanent_archive folder
+   * The file path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/linkage.csv
+   * It's called this because it provides the linkage between the participants and the device ids they were issued
+   * This step should be done first, because the data from that table is sometimes used to resolve conflicts or missing information when prepping the data files in subsequent steps
 1. Files that were migrated to the incoming_data folder are copied to the permanent archive area
    * The folder path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
 1. This folder is then organized into a canonical hierarchy, with data from each contributor stored in its own subfolder
@@ -31,9 +35,6 @@ Before data is actually ingested, a number of verification and normalization ste
 1. The normalized permanent_archive files are then added to our ProvLog system, which scans every night to ensure that all files always match the checksums they were uploaded with and have not been deleted or altered on disk during the course of working with them
    * An entire directory can be added to the monitoring system with the command: provlog -T {ROOTDIR}
    * If any changes are ever detected in any logged files on disk, a message is sent to the data manager, who investigates and either restores the data files from backup, or updates the ProvLog record to explain the change, thus ensuring a complete manifest of data changes is attached to each contributing file
-1. The participant metadata is also placed into the permanent_archive folder
-   * The file path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/linkage.csv
-   * It's called this because it provides the linkage between the participants and the device ids they were issued
 
 ## Guided Ingest
 Once the data files are all in the correct place, with the expected names, the data manager can launch the guided process to complete the ingest. The first step is to set up the Jupyter Notebook that will govern the process.
