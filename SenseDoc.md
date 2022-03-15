@@ -22,16 +22,18 @@ After accepting an uploaded file, it is given a "provenance sidecar," based on t
 Before data is actually ingested, a number of verification and normalization steps are conducted first to ensure that the ingest can proceed successfully.
 
 1. The participant metadata needs to be placed into the permanent_archive folder
-   * The file path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/linkage.csv
-   * It's called this because it provides the linkage between the participants and the device ids they were issued
+   * Look for a file with a name including 'linkage' or 'participation' and the extension '.csv' or '.xslx' uploaded to the appropriate incoming_data folder by the research coordinator
+   * This file should be copied to: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/linkage.csv
+   * The name "linkage" refers to the association made in that file between the participants and the device ids they were issued
    * This step should be done first, because the data from that table is sometimes used to resolve conflicts or missing information when prepping the data files in subsequent steps
-1. Files that were migrated to the incoming_data folder are copied to the permanent archive area
+1. Telemetry files that were uploaded to the incoming_data folder needs to be copied to the permanent archive area
    * The folder path should be: /projects/def-dfuller/interact/permanent_archive/{CITYNAME}/Wave{WAVENUM}/SenseDoc
-1. This folder is then organized into a canonical hierarchy, with data from each contributor stored in its own subfolder
-   * Typically, the files extract to directories named {IID}, but some contain data from more than one {DEVICEID}
-   * Consequently, the directories need to be reorganized into unique {IID}_{DEVICEID} pairs with that name
-1. Within each user-device subfolder, we verify that the crucial SDB file is present
-   * SDB files are named: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
+1. The following steps can be done manually, or by use of the sdb_directory_refactor script (LOCATED WHERE?)
+   1. The SenseDoc folder is then organized into a canonical hierarchy, with data from each contributor stored in a subfolder per device
+      * Typically, the files extracted from zips are in directories named {IID}, but some contain data from more than one {DEVICEID}
+      * Consequently, the directories need to be reorganized into unique {IID}_{DEVICEID} pairs with that name
+   1. Within each user-device subfolder, we verify that the crucial SDB file is present
+      * SDB files are named: SD{DEVID}fw{OSVER}_{TIMESTAMP}.sdb
 1. The normalized permanent_archive files are then added to our ProvLog system, which scans every night to ensure that all files always match the checksums they were uploaded with and have not been deleted or altered on disk during the course of working with them
    * An entire directory can be added to the monitoring system with the command: provlog -T {ROOTDIR}
    * If any changes are ever detected in any logged files on disk, a message is sent to the data manager, who investigates and either restores the data files from backup, or updates the ProvLog record to explain the change, thus ensuring a complete manifest of data changes is attached to each contributing file
