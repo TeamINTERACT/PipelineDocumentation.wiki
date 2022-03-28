@@ -3,7 +3,7 @@ There are 6 streams of data that need to be managed in the creation of our datas
 # [[SenseDoc|SenseDoc Telemetry]]: GPS and XL data captured by a hip-worn capture device
 # [[Ethica Telemetry]]: GPS and XL data captured by the user's phone
 # [[Ethica Surveys]]: Short, real-time questionnaires sent to the user's phone
-# [[Treksoft Surveys]]:
+# [[Treksoft Surveys]]: Eligibility, health and VERITAS online questionnaires
 # [[Harmonizer]]: a back-end system that matches Ethica users to their Interact ID in the participant portal
 
 And tying these all together is the [[IID Protocol|INTERACT ID number]], assigned to each user when they join the study.
